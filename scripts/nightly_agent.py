@@ -15,13 +15,16 @@ REPO_ROOT = Path(__file__).parent.parent
 def update_framework_manifest() -> None:
     """Write a manifest of all supported frameworks and controls."""
     from mcpgrc.frameworks.registry import FRAMEWORK_REGISTRY
+
     manifest = {
         "generated_at": datetime.utcnow().isoformat(),
         "date": date.today().isoformat(),
         "frameworks": {
             name: {
                 "control_count": len(controls),
-                "controls": [{"id": c.id, "name": c.name, "category": c.category} for c in controls],
+                "controls": [
+                    {"id": c.id, "name": c.name, "category": c.category} for c in controls
+                ],
             }
             for name, controls in FRAMEWORK_REGISTRY.items()
         },
@@ -36,6 +39,7 @@ def self_assess() -> None:
     """Run a SOC2 self-assessment against this repo and save the report."""
     from mcpgrc.core.config import GRCConfig
     from mcpgrc.tools.controls import get_framework_summary
+
     config = GRCConfig(repo_path=str(REPO_ROOT), framework="soc2")
     summary = get_framework_summary(config, framework="soc2")
     out = REPO_ROOT / "docs" / "self-assessment.json"
@@ -51,7 +55,9 @@ def refresh_changelog() -> None:
     today = date.today().isoformat()
     content = changelog.read_text()
     if today not in content:
-        content = content.replace("## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1)
+        content = content.replace(
+            "## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1
+        )
         changelog.write_text(content)
     print("[agent] Refreshed CHANGELOG timestamp")
 

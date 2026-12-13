@@ -1,14 +1,14 @@
 """Tests for GRC MCP tool functions."""
 
 import tempfile
-from pathlib import Path
+
 from mcpgrc.core.config import GRCConfig
 from mcpgrc.tools.controls import (
-    list_controls,
-    map_control_to_evidence_tool,
     get_control_status,
     get_framework_summary,
+    list_controls,
     list_open_findings,
+    map_control_to_evidence_tool,
 )
 from mcpgrc.tools.narrative import query_audit_trail_tool
 

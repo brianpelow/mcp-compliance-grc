@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -54,7 +53,8 @@ def map_control_to_evidence(
 
     extensions = {".py", ".ts", ".js", ".go", ".java", ".yaml", ".yml", ".tf", ".md"}
     files = [
-        f for f in repo_path.rglob("*")
+        f
+        for f in repo_path.rglob("*")
         if f.is_file()
         and f.suffix in extensions
         and ".git" not in f.parts
@@ -69,13 +69,17 @@ def map_control_to_evidence(
                 line_lower = line.lower()
                 for pattern in control.evidence_patterns:
                     if pattern.lower() in line_lower:
-                        evidence.matches.append(EvidenceMatch(
-                            file_path=str(file_path.relative_to(repo_path)),
-                            line_number=i,
-                            snippet=line.strip()[:200],
-                            match_type="pattern",
-                            relevance="high" if any(kw.lower() in line_lower for kw in control.keywords) else "medium",
-                        ))
+                        evidence.matches.append(
+                            EvidenceMatch(
+                                file_path=str(file_path.relative_to(repo_path)),
+                                line_number=i,
+                                snippet=line.strip()[:200],
+                                match_type="pattern",
+                                relevance="high"
+                                if any(kw.lower() in line_lower for kw in control.keywords)
+                                else "medium",
+                            )
+                        )
                         break
         except Exception:
             pass

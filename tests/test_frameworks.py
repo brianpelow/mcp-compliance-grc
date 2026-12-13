@@ -1,9 +1,12 @@
 """Tests for compliance framework definitions."""
 
-from mcpgrc.frameworks.soc2 import list_controls as soc2_controls, get_control as get_soc2
-from mcpgrc.frameworks.iso27001 import list_controls as iso27001_controls, get_control as get_iso
-from mcpgrc.frameworks.pcidss import list_controls as pcidss_controls, get_control as get_pci
-from mcpgrc.frameworks.registry import get_framework_controls, get_control_by_id, list_frameworks
+from mcpgrc.frameworks.iso27001 import get_control as get_iso
+from mcpgrc.frameworks.iso27001 import list_controls as iso27001_controls
+from mcpgrc.frameworks.pcidss import get_control as get_pci
+from mcpgrc.frameworks.pcidss import list_controls as pcidss_controls
+from mcpgrc.frameworks.registry import get_control_by_id, get_framework_controls, list_frameworks
+from mcpgrc.frameworks.soc2 import get_control as get_soc2
+from mcpgrc.frameworks.soc2 import list_controls as soc2_controls
 
 
 def test_soc2_controls_not_empty() -> None:

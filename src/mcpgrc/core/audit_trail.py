@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import subprocess
 from dataclasses import dataclass
-from datetime import datetime
 from pathlib import Path
 
 
@@ -32,7 +31,8 @@ def query_audit_trail(
         return _mock_audit_trail()
 
     cmd = [
-        "git", "log",
+        "git",
+        "log",
         f"--since={since_days} days ago",
         "--format=%H|%an|%ae|%ai|%s",
         f"-n{limit}",
@@ -51,17 +51,21 @@ def query_audit_trail(
                 commit_hash, author_name, email, date, message = parts
                 files_result = subprocess.run(
                     ["git", "diff-tree", "--no-commit-id", "-r", "--name-only", commit_hash],
-                    cwd=repo_path, capture_output=True, text=True,
+                    cwd=repo_path,
+                    capture_output=True,
+                    text=True,
                 )
                 files = files_result.stdout.strip().splitlines()
-                entries.append(AuditEntry(
-                    commit_hash=commit_hash[:8],
-                    author=author_name,
-                    email=email,
-                    date=date,
-                    message=message,
-                    files_changed=files[:10],
-                ))
+                entries.append(
+                    AuditEntry(
+                        commit_hash=commit_hash[:8],
+                        author=author_name,
+                        email=email,
+                        date=date,
+                        message=message,
+                        files_changed=files[:10],
+                    )
+                )
         return entries
     except Exception:
         return _mock_audit_trail()

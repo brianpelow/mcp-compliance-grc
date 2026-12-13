@@ -1,6 +1,6 @@
 """Tests for GRCConfig."""
 
-from mcpgrc.core.config import GRCConfig, SUPPORTED_FRAMEWORKS
+from mcpgrc.core.config import SUPPORTED_FRAMEWORKS, GRCConfig
 
 
 def test_config_defaults() -> None:

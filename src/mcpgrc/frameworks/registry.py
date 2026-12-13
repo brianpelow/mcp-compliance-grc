@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from mcpgrc.frameworks.soc2 import Control
-from mcpgrc.frameworks.soc2 import list_controls as soc2_controls
 from mcpgrc.frameworks.iso27001 import list_controls as iso27001_controls
 from mcpgrc.frameworks.pcidss import list_controls as pcidss_controls
-
+from mcpgrc.frameworks.soc2 import Control
+from mcpgrc.frameworks.soc2 import list_controls as soc2_controls
 
 FRAMEWORK_REGISTRY: dict[str, list[Control]] = {
     "soc2": soc2_controls(),
