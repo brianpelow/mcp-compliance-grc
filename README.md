@@ -32,7 +32,7 @@ and manufacturing where audit readiness is continuous, not quarterly.
 ## Quick start
 
 ```bash
-pip install mcp-compliance-grc
+pip install git+https://github.com/brianpelow/mcp-compliance-grc
 
 export ANTHROPIC_API_KEY=your_key
 export GRC_REPO_PATH=./your-service
