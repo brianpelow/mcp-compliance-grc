@@ -34,7 +34,7 @@ and manufacturing where audit readiness is continuous, not quarterly.
 ```bash
 pip install git+https://github.com/brianpelow/mcp-compliance-grc
 
-export ANTHROPIC_API_KEY=your_key
+export OPENROUTER_API_KEY=your_key  # optional
 export GRC_REPO_PATH=./your-service
 export GRC_FRAMEWORK=soc2
 
@@ -49,11 +49,24 @@ mcp-compliance-grc
 | ISO 27001 | A.12, A.14, A.16, A.17 | All regulated |
 | PCI-DSS v4 | Req 6, 7, 10, 11, 12 | Payments, fintech |
 
+## Trust boundary
+
+This server speaks MCP over stdio. It has no authentication of its own: it trusts the process that launched it, and any agent connected to that process can call every tool listed above. The MCP authorization specification applies to HTTP transports; a stdio server inherits the trust of its host. That is OWASP MCP07 (insufficient authentication and authorization) by design, so run it only inside a host you already trust, never exposed over a network.
+
+What it can reach:
+
+- **Your repository, read-only.** `query_audit_trail` runs `git log` in `GRC_REPO_PATH`. Arguments are passed as a list with a `--` separator, so tool input cannot become a git option.
+- **An external model, when configured.** With `OPENROUTER_API_KEY` set, `draft_compliance_narrative` sends the control description and up to ten code-evidence snippets to OpenRouter. Without it, a template is used and nothing leaves the machine.
+
+No tool writes to the repository or calls any other service.
+
+Built on FastMCP 4, which targets the MCP 2026-07-28 specification and still serves clients on earlier protocol versions.
+
 ## Configuration
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `ANTHROPIC_API_KEY` | Claude API key for narrative generation | Yes |
+| `OPENROUTER_API_KEY` | OpenRouter key for model-written narratives. Without it, a template is used. | No |
 | `GRC_REPO_PATH` | Path to the repository to audit | No |
 | `GRC_FRAMEWORK` | Default framework (soc2/iso27001/pcidss) | No |
 
