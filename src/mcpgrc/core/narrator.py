@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+
 from mcpgrc.core.evidence import ControlEvidence
 from mcpgrc.frameworks.soc2 import Control
 
@@ -20,12 +21,16 @@ def draft_compliance_narrative(
 
     try:
         from openai import OpenAI
+
         client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=api_key)
 
-        evidence_summary = "\n".join(
-            f"- {m.file_path}:{m.line_number} â€” {m.snippet[:100]}"
-            for m in evidence.matches[:10]
-        ) or "No evidence found."
+        evidence_summary = (
+            "\n".join(
+                f"- {m.file_path}:{m.line_number} - {m.snippet[:100]}"
+                for m in evidence.matches[:10]
+            )
+            or "No evidence found."
+        )
 
         prompt = f"""You are a compliance officer writing audit narratives for a {industry} engineering team.
 
@@ -67,7 +72,7 @@ def _fallback_narrative(control: Control, evidence: ControlEvidence, framework: 
         "insufficient": "not satisfied",
     }.get(evidence.status, "unknown")
 
-    return f"""## {framework.upper()} Control {control.id} â€” {control.name}
+    return f"""## {framework.upper()} Control {control.id} - {control.name}
 
 **Status**: {status_text.title()}
 

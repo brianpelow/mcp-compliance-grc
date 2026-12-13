@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+
 from pydantic import BaseModel, Field
 
 SUPPORTED_FRAMEWORKS = ["soc2", "iso27001", "pcidss"]
@@ -18,7 +19,7 @@ class GRCConfig(BaseModel):
     max_evidence_files: int = Field(50, description="Max files to scan for evidence")
 
     @classmethod
-    def from_env(cls) -> "GRCConfig":
+    def from_env(cls) -> GRCConfig:
         return cls(
             framework=os.environ.get("GRC_FRAMEWORK", "soc2"),
             repo_path=os.environ.get("GRC_REPO_PATH", "."),

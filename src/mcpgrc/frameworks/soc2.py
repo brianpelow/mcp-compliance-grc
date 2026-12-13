@@ -21,15 +21,29 @@ SOC2_CONTROLS: list[Control] = [
     Control(
         id="CC6.1",
         name="Logical and Physical Access Controls",
-        description="The entity implements logical access security measures to protect against threats from sources outside its system boundaries.",
+        description=(
+            "The entity implements logical access security measures to protect against "
+            "threats from sources outside its system boundaries."
+        ),
         category="Common Criteria",
-        evidence_patterns=["auth", "authentication", "authorization", "rbac", "iam", "oauth", "jwt"],
+        evidence_patterns=[
+            "auth",
+            "authentication",
+            "authorization",
+            "rbac",
+            "iam",
+            "oauth",
+            "jwt",
+        ],
         keywords=["access control", "authentication", "authorization", "MFA", "SSO"],
     ),
     Control(
         id="CC6.2",
         name="New Internal Personnel Access",
-        description="Prior to issuing system credentials, the entity registers and authorizes new internal users.",
+        description=(
+            "Prior to issuing system credentials, the entity registers and authorizes "
+            "new internal users."
+        ),
         category="Common Criteria",
         evidence_patterns=["user", "onboard", "provision", "role", "permission"],
         keywords=["user provisioning", "access request", "role assignment"],
@@ -45,9 +59,20 @@ SOC2_CONTROLS: list[Control] = [
     Control(
         id="CC7.1",
         name="System Monitoring",
-        description="The entity uses detection and monitoring procedures to identify changes to configurations that result in the introduction of new vulnerabilities.",
+        description=(
+            "The entity uses detection and monitoring procedures to identify changes to "
+            "configurations that result in the introduction of new vulnerabilities."
+        ),
         category="Common Criteria",
-        evidence_patterns=["monitor", "alert", "logging", "audit_log", "siem", "dynatrace", "datadog"],
+        evidence_patterns=[
+            "monitor",
+            "alert",
+            "logging",
+            "audit_log",
+            "siem",
+            "dynatrace",
+            "datadog",
+        ],
         keywords=["monitoring", "alerting", "logging", "SIEM", "observability"],
     ),
     Control(
@@ -61,7 +86,11 @@ SOC2_CONTROLS: list[Control] = [
     Control(
         id="CC8.1",
         name="Change Management",
-        description="The entity authorizes, designs, develops or acquires, configures, documents, tests, approves, and implements changes to infrastructure, data, software, and procedures.",
+        description=(
+            "The entity authorizes, designs, develops or acquires, configures, "
+            "documents, tests, approves, and implements changes to infrastructure, data, "
+            "software, and procedures."
+        ),
         category="Common Criteria",
         evidence_patterns=["pull_request", "review", "approval", "deploy", "ci", "cd", "pipeline"],
         keywords=["change management", "code review", "deployment", "CI/CD", "approval"],
@@ -77,7 +106,10 @@ SOC2_CONTROLS: list[Control] = [
     Control(
         id="PI1.1",
         name="Processing Integrity",
-        description="The entity obtains or generates information about changes to inputs, processing, and outputs.",
+        description=(
+            "The entity obtains or generates information about changes to inputs, "
+            "processing, and outputs."
+        ),
         category="Processing Integrity",
         evidence_patterns=["validation", "integrity", "checksum", "audit", "reconcil"],
         keywords=["data validation", "processing integrity", "reconciliation", "checksums"],

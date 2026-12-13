@@ -8,7 +8,10 @@ PCIDSS_CONTROLS: list[Control] = [
     Control(
         id="PCI-6.3",
         name="Security Vulnerabilities Are Identified and Addressed",
-        description="Security vulnerabilities are identified and protected against via security patch management.",
+        description=(
+            "Security vulnerabilities are identified and protected against via security "
+            "patch management."
+        ),
         category="Develop and Maintain Secure Systems",
         evidence_patterns=["vulnerability", "patch", "cve", "scan", "dependency", "sca"],
         keywords=["vulnerability management", "patching", "CVE", "SCA", "dependency scanning"],
@@ -32,7 +35,10 @@ PCIDSS_CONTROLS: list[Control] = [
     Control(
         id="PCI-10.2",
         name="Audit Logs Are Implemented",
-        description="Audit logs are implemented to support the detection of anomalies and suspicious activity.",
+        description=(
+            "Audit logs are implemented to support the detection of anomalies and "
+            "suspicious activity."
+        ),
         category="Log and Monitor All Access",
         evidence_patterns=["audit", "log", "event", "trail", "siem", "monitor"],
         keywords=["audit logging", "audit trail", "log management", "SIEM", "event logging"],
@@ -40,7 +46,10 @@ PCIDSS_CONTROLS: list[Control] = [
     Control(
         id="PCI-11.3",
         name="External and Internal Vulnerabilities Are Regularly Tested",
-        description="External and internal vulnerabilities are regularly identified, prioritized, and addressed.",
+        description=(
+            "External and internal vulnerabilities are regularly identified, "
+            "prioritized, and addressed."
+        ),
         category="Test Security of Systems and Networks",
         evidence_patterns=["pentest", "scan", "vulnerability", "dast", "nessus", "qualys"],
         keywords=["penetration testing", "vulnerability scanning", "DAST", "security testing"],
@@ -48,7 +57,10 @@ PCIDSS_CONTROLS: list[Control] = [
     Control(
         id="PCI-12.10",
         name="Suspected and Confirmed Security Incidents Are Responded To",
-        description="Suspected and confirmed security incidents that could impact the CDE are responded to immediately.",
+        description=(
+            "Suspected and confirmed security incidents that could impact the CDE are "
+            "responded to immediately."
+        ),
         category="Support Information Security with Organizational Policies",
         evidence_patterns=["incident", "response", "pagerduty", "runbook", "escalation"],
         keywords=["incident response", "security incident", "escalation", "CDE", "PagerDuty"],

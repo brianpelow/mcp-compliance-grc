@@ -2,8 +2,9 @@
 
 import tempfile
 from pathlib import Path
+
+from mcpgrc.core.evidence import ControlEvidence, map_control_to_evidence
 from mcpgrc.frameworks.soc2 import get_control
-from mcpgrc.core.evidence import map_control_to_evidence, ControlEvidence
 
 
 def test_evidence_insufficient_on_empty_repo() -> None:

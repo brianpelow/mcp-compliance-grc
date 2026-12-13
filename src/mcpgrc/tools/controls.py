@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 from mcpgrc.core.config import GRCConfig
 from mcpgrc.core.evidence import map_control_to_evidence
-from mcpgrc.frameworks.registry import get_framework_controls, get_control_by_id, list_frameworks
+from mcpgrc.frameworks.registry import get_control_by_id, get_framework_controls, list_frameworks
 
 
 def list_controls(config: GRCConfig, framework: str = "") -> dict:
@@ -27,7 +28,9 @@ def list_controls(config: GRCConfig, framework: str = "") -> dict:
                 "id": c.id,
                 "name": c.name,
                 "category": c.category,
-                "description": c.description[:150] + "..." if len(c.description) > 150 else c.description,
+                "description": c.description[:150] + "..."
+                if len(c.description) > 150
+                else c.description,
             }
             for c in controls
         ],
@@ -135,14 +138,16 @@ def list_open_findings(config: GRCConfig, framework: str = "") -> dict:
     for control in controls:
         evidence = map_control_to_evidence(control, repo_path, max_files=20)
         if evidence.status in ("insufficient", "partial"):
-            findings.append({
-                "control_id": control.id,
-                "control_name": control.name,
-                "category": control.category,
-                "status": evidence.status,
-                "evidence_count": evidence.evidence_count,
-                "keywords_to_implement": control.keywords[:3],
-            })
+            findings.append(
+                {
+                    "control_id": control.id,
+                    "control_name": control.name,
+                    "category": control.category,
+                    "status": evidence.status,
+                    "evidence_count": evidence.evidence_count,
+                    "keywords_to_implement": control.keywords[:3],
+                }
+            )
 
     return {
         "framework": fw,

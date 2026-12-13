@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+
+from mcpgrc.core.audit_trail import query_audit_trail
 from mcpgrc.core.config import GRCConfig
 from mcpgrc.core.evidence import map_control_to_evidence
 from mcpgrc.core.narrator import draft_compliance_narrative
-from mcpgrc.core.audit_trail import query_audit_trail
 from mcpgrc.frameworks.registry import get_control_by_id
 
 
@@ -24,7 +25,9 @@ def draft_narrative_tool(
 
     repo_path = Path(config.repo_path)
     evidence = map_control_to_evidence(control, repo_path)
-    narrative = draft_compliance_narrative(control, evidence, framework=fw, industry=config.industry)
+    narrative = draft_compliance_narrative(
+        control, evidence, framework=fw, industry=config.industry
+    )
 
     return {
         "framework": fw,
