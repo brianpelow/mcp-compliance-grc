@@ -15,7 +15,7 @@ def draft_compliance_narrative(
     industry: str = "fintech",
 ) -> str:
     """Draft a compliance narrative for an audit finding using Claude."""
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         return _fallback_narrative(control, evidence, framework)
 
