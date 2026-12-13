@@ -50,7 +50,7 @@ Write a 2-3 paragraph compliance narrative that:
 Be specific, factual, and professional. No filler."""
 
         message = client.chat.completions.create(
-            model="meta-llama/llama-3.1-8b-instruct:free",
+            model="openrouter/free",
             max_tokens=600,
             messages=[{"role": "user", "content": prompt}],
         )
