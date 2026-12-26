@@ -1,10 +1,10 @@
 {
   "framework": "soc2",
   "total_controls": 8,
-  "sufficient": 4,
+  "sufficient": 5,
   "partial": 1,
-  "insufficient": 3,
-  "compliance_score": 56,
+  "insufficient": 2,
+  "compliance_score": 68,
   "controls": [
     {
       "id": "CC6.1",
@@ -24,12 +24,12 @@
     {
       "id": "CC7.1",
       "name": "System Monitoring",
-      "status": "partial"
+      "status": "sufficient"
     },
     {
       "id": "CC7.2",
       "name": "Monitoring of System Components",
-      "status": "insufficient"
+      "status": "partial"
     },
     {
       "id": "CC8.1",
@@ -47,5 +47,5 @@
       "status": "sufficient"
     }
   ],
-  "generated_at": "2026-12-25T08:51:04.993345"
+  "generated_at": "2026-12-26T08:28:48.685734"
 }
