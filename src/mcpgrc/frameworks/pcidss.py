@@ -25,6 +25,17 @@ PCIDSS_CONTROLS: list[Control] = [
         keywords=["WAF", "OWASP", "injection prevention", "XSS", "CSRF", "API security"],
     ),
     Control(
+        id="PCI-6.5",
+        name="Changes to All System Components Are Managed Securely",
+        description=(
+            "Changes to production follow documented procedures, including impact, "
+            "approval, testing and back-out."
+        ),
+        category="Develop and Maintain Secure Systems",
+        evidence_patterns=["change request", "approval", "rollback", "release", "codeowners"],
+        keywords=["change control", "change management", "approval", "rollback"],
+    ),
+    Control(
         id="PCI-7.2",
         name="Access to System Components Is Managed",
         description="Access to system components and data is appropriately defined and assigned.",

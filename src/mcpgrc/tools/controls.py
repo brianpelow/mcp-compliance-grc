@@ -8,6 +8,11 @@ from mcpgrc.core.config import GRCConfig
 from mcpgrc.core.evidence import map_control_to_evidence
 from mcpgrc.frameworks.registry import get_control_by_id, get_framework_controls, list_frameworks
 
+BASIS = (
+    "Keyword matches in repository files. This finds places to look for evidence; it does not "
+    "test whether a control is designed or operating effectively."
+)
+
 
 def list_controls(config: GRCConfig, framework: str = "") -> dict:
     """List all controls for a given compliance framework."""
@@ -91,7 +96,7 @@ def get_control_status(config: GRCConfig, control_id: str, framework: str = "") 
         "category": control.category,
         "status": evidence.status,
         "evidence_count": evidence.evidence_count,
-        "passing": evidence.status == "sufficient",
+        "basis": BASIS,
     }
 
 
@@ -106,7 +111,7 @@ def get_framework_summary(config: GRCConfig, framework: str = "") -> dict:
     repo_path = Path(config.repo_path)
     results = []
     for control in controls:
-        evidence = map_control_to_evidence(control, repo_path, max_files=20)
+        evidence = map_control_to_evidence(control, repo_path, max_files=config.max_evidence_files)
         results.append({"id": control.id, "name": control.name, "status": evidence.status})
 
     sufficient = sum(1 for r in results if r["status"] == "sufficient")
@@ -120,7 +125,8 @@ def get_framework_summary(config: GRCConfig, framework: str = "") -> dict:
         "sufficient": sufficient,
         "partial": partial,
         "insufficient": insufficient,
-        "compliance_score": score,
+        "evidence_coverage": score,
+        "basis": BASIS,
         "controls": results,
     }
 
@@ -136,7 +142,7 @@ def list_open_findings(config: GRCConfig, framework: str = "") -> dict:
     repo_path = Path(config.repo_path)
     findings = []
     for control in controls:
-        evidence = map_control_to_evidence(control, repo_path, max_files=20)
+        evidence = map_control_to_evidence(control, repo_path, max_files=config.max_evidence_files)
         if evidence.status in ("insufficient", "partial"):
             findings.append(
                 {
@@ -151,6 +157,7 @@ def list_open_findings(config: GRCConfig, framework: str = "") -> dict:
 
     return {
         "framework": fw,
+        "basis": BASIS,
         "open_findings": len(findings),
         "findings": findings,
     }

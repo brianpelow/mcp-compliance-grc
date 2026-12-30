@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -37,6 +38,16 @@ class ControlEvidence:
         return len(self.matches)
 
 
+def _pattern(term: str) -> re.Pattern[str]:
+    """Match a term at the start of a word, and whole when it is short.
+
+    "log" should find "log" and "ci" should find "ci", but neither should find
+    "catalog" or "specific".
+    """
+    tail = r"(?![a-z0-9])" if len(term) <= 4 else ""
+    return re.compile(r"(?<![a-z0-9])" + re.escape(term.lower()) + tail)
+
+
 def map_control_to_evidence(
     control: Control,
     repo_path: Path,
@@ -52,14 +63,15 @@ def map_control_to_evidence(
         return evidence
 
     extensions = {".py", ".ts", ".js", ".go", ".java", ".yaml", ".yml", ".tf", ".md"}
-    files = [
+    files = sorted(
         f
         for f in repo_path.rglob("*")
         if f.is_file()
         and f.suffix in extensions
         and ".git" not in f.parts
         and ".venv" not in f.parts
-    ][:max_files]
+    )[:max_files]
+    patterns = [_pattern(p) for p in control.evidence_patterns]
 
     for file_path in files:
         try:
@@ -67,8 +79,8 @@ def map_control_to_evidence(
             lines = text.splitlines()
             for i, line in enumerate(lines, 1):
                 line_lower = line.lower()
-                for pattern in control.evidence_patterns:
-                    if pattern.lower() in line_lower:
+                for pattern in patterns:
+                    if pattern.search(line_lower):
                         evidence.matches.append(
                             EvidenceMatch(
                                 file_path=str(file_path.relative_to(repo_path)),
@@ -81,8 +93,8 @@ def map_control_to_evidence(
                             )
                         )
                         break
-        except Exception:
-            pass
+        except OSError:
+            continue
 
     if evidence.evidence_count >= 3:
         evidence.status = "sufficient"

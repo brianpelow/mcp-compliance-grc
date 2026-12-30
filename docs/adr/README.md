@@ -1,3 +1,5 @@
-# Architecture Decision Records
+# Architecture decision records
 
-This directory contains ADRs for mcp-compliance-grc.
+| Record | Decision |
+|--------|----------|
+| [0001](./0001-report-evidence-not-compliance.md) | Report evidence, not compliance |

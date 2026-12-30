@@ -6,56 +6,56 @@ from mcpgrc.frameworks.soc2 import Control
 
 ISO27001_CONTROLS: list[Control] = [
     Control(
-        id="A.12.1",
-        name="Operational Procedures and Responsibilities",
+        id="A.5.37",
+        name="Documented Operating Procedures",
         description=(
-            "Documented operating procedures shall be maintained and made available to "
-            "all users who need them."
+            "Operating procedures are written down and available to the people who "
+            "need them."
         ),
-        category="Operations Security",
+        category="Organizational Controls",
         evidence_patterns=["runbook", "procedure", "sop", "playbook", "operational"],
         keywords=["runbooks", "SOPs", "operational procedures", "documentation"],
     ),
     Control(
-        id="A.12.4",
-        name="Logging and Monitoring",
+        id="A.8.15",
+        name="Logging",
         description=(
-            "Event logs recording user activities, exceptions, faults and information "
-            "security events shall be produced and kept."
+            "Activity, exceptions, faults and other relevant events are logged, "
+            "protected and analyzed."
         ),
-        category="Operations Security",
+        category="Technological Controls",
         evidence_patterns=["log", "audit", "event", "monitor", "siem", "splunk", "dynatrace"],
         keywords=["audit logging", "event logging", "log retention", "SIEM"],
     ),
     Control(
-        id="A.14.2",
-        name="Security in Development and Support Processes",
+        id="A.8.25",
+        name="Secure Development Life Cycle",
         description=(
-            "Rules for the development of software and systems shall be established and applied."
+            "Rules for secure development of software and systems exist and are applied."
         ),
-        category="System Acquisition",
+        category="Technological Controls",
         evidence_patterns=["sast", "sca", "security", "scan", "vulnerability", "review"],
         keywords=["secure SDLC", "security scanning", "SAST", "SCA", "code review"],
     ),
     Control(
-        id="A.16.1",
-        name="Management of Information Security Incidents",
+        id="A.5.24",
+        name="Incident Management Planning and Preparation",
         description=(
-            "Responsibilities and procedures shall be established to ensure a quick, "
-            "effective and orderly response to information security incidents."
+            "Incident management processes, roles and responsibilities are defined "
+            "and communicated in advance."
         ),
-        category="Incident Management",
+        category="Organizational Controls",
         evidence_patterns=["incident", "pagerduty", "response", "escalation", "postmortem"],
         keywords=["incident response", "escalation", "postmortem", "PagerDuty"],
     ),
     Control(
-        id="A.17.1",
-        name="Information Security Continuity",
+        id="A.5.29",
+        name="Information Security During Disruption",
         description=(
-            "The continuity of information security shall be embedded in the business "
-            "continuity management systems."
+            "There is a plan to keep information security at an appropriate level "
+            "during disruption."
         ),
-        category="Business Continuity",
+        category="Organizational Controls",
         evidence_patterns=["backup", "recovery", "rto", "rpo", "disaster", "continuity"],
         keywords=["business continuity", "disaster recovery", "RTO", "RPO", "backups"],
     ),

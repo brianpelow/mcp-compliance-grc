@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- Responses claimed controls were "satisfied" on the strength of a keyword.
+- Invented commits were returned when the history could not be read.
+- Keywords matched inside longer words.
+
+### Changed
+- ISO/IEC 27001 controls use the 2022 numbering.
+- Added PCI DSS 6.5.
+
+### Added
+- First architecture decision record: report evidence, not compliance.
+- Security policy.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [0.2.0] - 2026-12-13
 
 ### Changed
