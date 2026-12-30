@@ -12,7 +12,8 @@
 `mcp-compliance-grc` is a Model Context Protocol server that brings GRC
 workflows into AI agent pipelines. It maps compliance controls from SOC 2,
 ISO 27001, and PCI-DSS to actual code evidence in your repositories, queries
-audit trails, and drafts compliance narratives using Claude.
+git history, and drafts narratives. It finds candidate evidence by keyword. It does not
+test controls, and it never says a control is satisfied.
 
 Built for engineering and compliance teams in regulated financial services
 and manufacturing where audit readiness is continuous, not quarterly.
@@ -21,13 +22,13 @@ and manufacturing where audit readiness is continuous, not quarterly.
 
 | Tool | Description |
 |------|-------------|
-| `list_controls` | List all controls for a given framework |
+| `list_controls_tool` | List all controls for a given framework |
 | `map_control_to_evidence` | Find code evidence for a specific control |
-| `get_control_status` | Assess pass/fail status of a control |
+| `get_control_status` | Report how much candidate evidence a control has |
 | `draft_compliance_narrative` | AI-draft a narrative for an audit finding |
 | `query_audit_trail` | Query git history as an audit trail |
-| `get_framework_summary` | Get compliance posture summary for a framework |
-| `list_open_findings` | List controls with insufficient evidence |
+| `get_framework_summary` | Get evidence coverage across a framework |
+| `list_open_findings` | List controls with little or no candidate evidence |
 
 ## Quick start
 
@@ -45,9 +46,11 @@ mcp-compliance-grc
 
 | Framework | Controls | Industry |
 |-----------|----------|----------|
-| SOC 2 Type II | CC6, CC7, CC8, A1, PI1 | Fintech, SaaS |
-| ISO 27001 | A.12, A.14, A.16, A.17 | All regulated |
-| PCI-DSS v4 | Req 6, 7, 10, 11, 12 | Payments, fintech |
+| SOC 2 (2017 Trust Services Criteria) | CC6.1-6.3, CC7.1-7.2, CC8.1, A1.1, PI1.1 | Fintech, SaaS |
+| ISO/IEC 27001:2022 Annex A | 5.24, 5.29, 5.37, 8.15, 8.25 | All regulated |
+| PCI DSS v4.0.1 | 6.3, 6.4, 6.5, 7.2, 10.2, 11.3, 12.10 | Payments, fintech |
+
+This is a selected subset of each framework, not full coverage. Control names and descriptions are paraphrased; use the published standards for the wording.
 
 ## Trust boundary
 

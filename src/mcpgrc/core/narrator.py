@@ -47,7 +47,8 @@ Code Evidence:
 {evidence_summary}
 
 Write a 2-3 paragraph compliance narrative that:
-1. States whether the control is satisfied, partially satisfied, or not satisfied
+1. States what candidate evidence was found. Do not state that the control is satisfied or
+   operating effectively; keyword matches cannot show that
 2. Describes the evidence found (or lack thereof) in specific technical terms
 3. Recommends remediation steps if evidence is insufficient
 4. Uses language appropriate for an external auditor
@@ -59,7 +60,9 @@ Be specific, factual, and professional. No filler."""
             max_tokens=600,
             messages=[{"role": "user", "content": prompt}],
         )
-        return message.choices[0].message.content
+        return message.choices[0].message.content or _fallback_narrative(
+            control, evidence, framework
+        )
 
     except Exception:
         return _fallback_narrative(control, evidence, framework)
@@ -67,16 +70,16 @@ Be specific, factual, and professional. No filler."""
 
 def _fallback_narrative(control: Control, evidence: ControlEvidence, framework: str) -> str:
     status_text = {
-        "sufficient": "satisfied",
-        "partial": "partially satisfied",
-        "insufficient": "not satisfied",
+        "sufficient": "candidate evidence found",
+        "partial": "limited candidate evidence found",
+        "insufficient": "no candidate evidence found",
     }.get(evidence.status, "unknown")
 
     return f"""## {framework.upper()} Control {control.id} - {control.name}
 
 **Status**: {status_text.title()}
 
-The assessment of control {control.id} ({control.name}) identified {evidence.evidence_count} piece(s) of evidence across the reviewed codebase. The control is currently **{status_text}**.
+The assessment of control {control.id} ({control.name}) identified {evidence.evidence_count} piece(s) of evidence across the reviewed codebase. This is a keyword search, not a test of the control.
 
 {"Evidence was found in the following locations: " + ", ".join(f"{m.file_path}" for m in evidence.matches[:5]) if evidence.has_evidence else "No evidence was identified for this control in the scanned repository."}
 

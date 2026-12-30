@@ -39,10 +39,10 @@ SOC2_CONTROLS: list[Control] = [
     ),
     Control(
         id="CC6.2",
-        name="New Internal Personnel Access",
+        name="User Registration and Credential Issuance",
         description=(
-            "Prior to issuing system credentials, the entity registers and authorizes "
-            "new internal users."
+            "New internal and external users are registered and authorized before "
+            "credentials are issued, and credentials are removed when access ends."
         ),
         category="Common Criteria",
         evidence_patterns=["user", "onboard", "provision", "role", "permission"],
@@ -50,15 +50,18 @@ SOC2_CONTROLS: list[Control] = [
     ),
     Control(
         id="CC6.3",
-        name="Access Removal",
-        description="The entity removes access to protected information when appropriate.",
+        name="Role-Based Access Changes",
+        description=(
+            "Access is authorized, changed or removed based on role, least privilege and "
+            "segregation of duties."
+        ),
         category="Common Criteria",
         evidence_patterns=["deprovision", "offboard", "revoke", "deactivate", "remove_user"],
         keywords=["access revocation", "offboarding", "deprovisioning"],
     ),
     Control(
         id="CC7.1",
-        name="System Monitoring",
+        name="Vulnerability and Configuration Monitoring",
         description=(
             "The entity uses detection and monitoring procedures to identify changes to "
             "configurations that result in the introduction of new vulnerabilities."
@@ -77,8 +80,11 @@ SOC2_CONTROLS: list[Control] = [
     ),
     Control(
         id="CC7.2",
-        name="Monitoring of System Components",
-        description="The entity monitors system components and the operation of those controls.",
+        name="Anomaly Monitoring",
+        description=(
+            "System components are monitored for anomalies that may indicate malicious acts, "
+            "disasters or errors."
+        ),
         category="Common Criteria",
         evidence_patterns=["health", "metric", "dashboard", "prometheus", "grafana", "dynatrace"],
         keywords=["system monitoring", "health checks", "metrics", "dashboards"],

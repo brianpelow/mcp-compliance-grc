@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -17,7 +17,7 @@ def update_framework_manifest() -> None:
     from mcpgrc.frameworks.registry import FRAMEWORK_REGISTRY
 
     manifest = {
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "date": date.today().isoformat(),
         "frameworks": {
             name: {
@@ -43,9 +43,9 @@ def self_assess() -> None:
     config = GRCConfig(repo_path=str(REPO_ROOT), framework="soc2")
     summary = get_framework_summary(config, framework="soc2")
     out = REPO_ROOT / "docs" / "self-assessment.json"
-    summary["generated_at"] = datetime.utcnow().isoformat()
+    summary["generated_at"] = datetime.now(UTC).isoformat()
     out.write_text(json.dumps(summary, indent=2))
-    print(f"[agent] Self-assessment score: {summary.get('compliance_score', 0)}% -> {out}")
+    print(f"[agent] Evidence coverage: {summary.get('evidence_coverage', 0)}% -> {out}")
 
 
 if __name__ == "__main__":

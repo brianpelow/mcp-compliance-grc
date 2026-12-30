@@ -45,7 +45,7 @@ def test_get_control_status_known() -> None:
         config = make_config(repo_path=tmpdir)
         result = get_control_status(config, control_id="CC8.1", framework="soc2")
         assert "status" in result
-        assert "passing" in result
+        assert "basis" in result
 
 
 def test_get_control_status_unknown() -> None:
@@ -58,7 +58,7 @@ def test_get_framework_summary() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         config = make_config(repo_path=tmpdir, framework="soc2")
         result = get_framework_summary(config, framework="soc2")
-        assert "compliance_score" in result
+        assert "evidence_coverage" in result
         assert "total_controls" in result
         assert result["total_controls"] >= 5
 
@@ -71,10 +71,12 @@ def test_list_open_findings() -> None:
         assert "open_findings" in result
 
 
-def test_query_audit_trail_tool() -> None:
-    with tempfile.TemporaryDirectory() as tmpdir:
-        config = make_config(repo_path=tmpdir)
-        result = query_audit_trail_tool(config, since_days=30)
-        assert "entries" in result
-        assert "entry_count" in result
-        assert result["source"] == "git"
+def test_query_audit_trail_tool(tmp_path) -> None:
+    import subprocess
+
+    git = ["git", "-c", "user.name=A|B", "-c", "user.email=a@example.com", "-C", str(tmp_path)]
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "commit", "-q", "--allow-empty", "-m", "feat: x | y"], check=True)
+    result = query_audit_trail_tool(make_config(repo_path=str(tmp_path)), since_days=30)
+    assert result["source"] == "git"
+    assert result["entry_count"] == 1

@@ -33,7 +33,7 @@ def test_get_soc2_control_by_id() -> None:
 
 
 def test_get_iso_control_by_id() -> None:
-    control = get_iso("A.12.4")
+    control = get_iso("A.8.15")
     assert control is not None
     assert "Logging" in control.name
 
