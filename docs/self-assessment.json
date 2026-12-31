@@ -1,10 +1,11 @@
 {
   "framework": "soc2",
   "total_controls": 8,
-  "sufficient": 4,
+  "sufficient": 7,
   "partial": 1,
-  "insufficient": 3,
-  "compliance_score": 56,
+  "insufficient": 0,
+  "evidence_coverage": 93,
+  "basis": "Keyword matches in repository files. This finds places to look for evidence; it does not test whether a control is designed or operating effectively.",
   "controls": [
     {
       "id": "CC6.1",
@@ -13,23 +14,23 @@
     },
     {
       "id": "CC6.2",
-      "name": "New Internal Personnel Access",
+      "name": "User Registration and Credential Issuance",
       "status": "sufficient"
     },
     {
       "id": "CC6.3",
-      "name": "Access Removal",
-      "status": "insufficient"
-    },
-    {
-      "id": "CC7.1",
-      "name": "System Monitoring",
+      "name": "Role-Based Access Changes",
       "status": "partial"
     },
     {
+      "id": "CC7.1",
+      "name": "Vulnerability and Configuration Monitoring",
+      "status": "sufficient"
+    },
+    {
       "id": "CC7.2",
-      "name": "Monitoring of System Components",
-      "status": "insufficient"
+      "name": "Anomaly Monitoring",
+      "status": "sufficient"
     },
     {
       "id": "CC8.1",
@@ -39,7 +40,7 @@
     {
       "id": "A1.1",
       "name": "Availability \u2014 Capacity Planning",
-      "status": "insufficient"
+      "status": "sufficient"
     },
     {
       "id": "PI1.1",
@@ -47,5 +48,5 @@
       "status": "sufficient"
     }
   ],
-  "generated_at": "2026-12-30T09:11:30.989828"
+  "generated_at": "2026-12-31T09:11:33.255479+00:00"
 }

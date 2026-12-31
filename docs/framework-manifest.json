@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T09:11:30.473059",
-  "date": "2026-12-30",
+  "generated_at": "2026-12-31T09:11:32.569275+00:00",
+  "date": "2026-12-31",
   "frameworks": {
     "soc2": {
       "control_count": 8,
@@ -12,22 +12,22 @@
         },
         {
           "id": "CC6.2",
-          "name": "New Internal Personnel Access",
+          "name": "User Registration and Credential Issuance",
           "category": "Common Criteria"
         },
         {
           "id": "CC6.3",
-          "name": "Access Removal",
+          "name": "Role-Based Access Changes",
           "category": "Common Criteria"
         },
         {
           "id": "CC7.1",
-          "name": "System Monitoring",
+          "name": "Vulnerability and Configuration Monitoring",
           "category": "Common Criteria"
         },
         {
           "id": "CC7.2",
-          "name": "Monitoring of System Components",
+          "name": "Anomaly Monitoring",
           "category": "Common Criteria"
         },
         {
@@ -51,34 +51,34 @@
       "control_count": 5,
       "controls": [
         {
-          "id": "A.12.1",
-          "name": "Operational Procedures and Responsibilities",
-          "category": "Operations Security"
+          "id": "A.5.37",
+          "name": "Documented Operating Procedures",
+          "category": "Organizational Controls"
         },
         {
-          "id": "A.12.4",
-          "name": "Logging and Monitoring",
-          "category": "Operations Security"
+          "id": "A.8.15",
+          "name": "Logging",
+          "category": "Technological Controls"
         },
         {
-          "id": "A.14.2",
-          "name": "Security in Development and Support Processes",
-          "category": "System Acquisition"
+          "id": "A.8.25",
+          "name": "Secure Development Life Cycle",
+          "category": "Technological Controls"
         },
         {
-          "id": "A.16.1",
-          "name": "Management of Information Security Incidents",
-          "category": "Incident Management"
+          "id": "A.5.24",
+          "name": "Incident Management Planning and Preparation",
+          "category": "Organizational Controls"
         },
         {
-          "id": "A.17.1",
-          "name": "Information Security Continuity",
-          "category": "Business Continuity"
+          "id": "A.5.29",
+          "name": "Information Security During Disruption",
+          "category": "Organizational Controls"
         }
       ]
     },
     "pcidss": {
-      "control_count": 6,
+      "control_count": 7,
       "controls": [
         {
           "id": "PCI-6.3",
@@ -88,6 +88,11 @@
         {
           "id": "PCI-6.4",
           "name": "Web-Facing Applications Are Protected",
+          "category": "Develop and Maintain Secure Systems"
+        },
+        {
+          "id": "PCI-6.5",
+          "name": "Changes to All System Components Are Managed Securely",
           "category": "Develop and Maintain Secure Systems"
         },
         {
